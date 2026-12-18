@@ -53,20 +53,43 @@ document.querySelectorAll(".select-project").forEach(function (btn) {
   });
 });
 
-// 5. Track Lead Form Submit -> redirect to thank-you.html
+// 5. Track Lead Form Submit + Form Validation Errors
 const leadForm = document.getElementById("lead-form");
 if (leadForm) {
   leadForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const name = document.getElementById("full-name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
     const interest = document.getElementById("interest").value;
     const budget = document.getElementById("budget").value;
     const gclid = localStorage.getItem("pb_gclid") || "";
     const utmSource = localStorage.getItem("pb_utm_source") || "direct";
 
+    // Check validation errors
+    const errorFields = [];
+    if (!name) errorFields.push("full_name");
+    if (!/^[0-9]{10}$/.test(phone)) errorFields.push("phone");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errorFields.push("email");
+
+    if (errorFields.length > 0) {
+      window.dataLayer.push({
+        event: "form_error",
+        form_name: "property_bajar_lead_form",
+        error_type: "validation_error",
+        error_fields: errorFields.join(", "),
+        error_count: errorFields.length
+      });
+
+      alert("Please fill valid details in: " + errorFields.join(", "));
+      return;
+    }
+
+    // Valid submit -> push generate_lead
     window.dataLayer.push({
       event: "generate_lead",
+      form_name: "property_bajar_lead_form",
       lead_interest: interest,
       lead_budget: budget,
       utm_source: utmSource,
