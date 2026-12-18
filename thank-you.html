@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | Property Bajar</title>
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- PASTE GTM HEAD SNIPPET HERE -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PASTE GTM BODY NOSCRIPT HERE -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Property<span>Bajar</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="thankyou-wrap">
+    <div class="thankyou-card">
+      <div class="check-circle">✓</div>
+      <h1>Thank You, <span id="ty-name">there</span>!</h1>
+      <p>Your inquiry has been received by the <strong>Property Bajar</strong> advisory team. We will share the updated price sheet and layout details shortly.</p>
+      <div class="ty-summary">
+        <p><strong>Property Type:</strong> <span id="ty-interest">Residential Plot</span></p>
+        <p><strong>Budget Range:</strong> <span id="ty-budget">Not specified</span></p>
+      </div>
+      <div class="ty-actions">
+        <a id="ty-wa-btn" href="https://wa.me/919625385886?text=Hi%20Property%20Bajar%2C%20I%20just%20submitted%20the%20form%20and%20want%20the%20price%20sheet." target="_blank" class="btn-wa">Get Brochure on WhatsApp</a>
+        <a href="index.html" class="btn-secondary">Back to Website</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name") || "there";
+    const interest = params.get("interest") || "Residential Plot";
+    const budget = params.get("budget") || "Not specified";
+
+    document.getElementById("ty-name").textContent = name;
+    document.getElementById("ty-interest").textContent = interest;
+    document.getElementById("ty-budget").textContent = budget;
+
+    window.dataLayer.push({
+      event: "thank_you_page_view",
+      lead_interest: interest,
+      lead_budget: budget
+    });
+
+    const tyWaBtn = document.getElementById("ty-wa-btn");
+    if (tyWaBtn) {
+      tyWaBtn.addEventListener("click", function () {
+        window.dataLayer.push({
+          event: "whatsapp_click",
+          click_location: "thank_you_page"
+        });
+      });
+    }
+  </script>
+</body>
+</html>
